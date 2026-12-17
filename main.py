@@ -15,6 +15,8 @@ def validate(text: str) -> None:
         raise ValueError(f"entry must be 1-140 characters, got {len(text)}")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
+    if text != text.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
     missing = [phrase for phrase in REQUIRED_PHRASES if phrase not in text]
     if missing:
         raise ValueError(f"entry is missing required phrases: {missing}")
